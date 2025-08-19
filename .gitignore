@@ -1,0 +1,30 @@
+﻿# ───── Flutter/Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Builds
+build/
+
+# ───── Android
+android/.gradle/
+android/local.properties
+android/key.properties
+
+# ───── iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Generated.xcconfig
+ios/Flutter/Flutter.podspec
+
+# (Si NO compilas para escritorio, puedes ignorar estas carpetas)
+macos/
+windows/
+linux/
+
+# ───── Editor / SO
+.vscode/
+.DS_Store
+Thumbs.db
