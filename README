@@ -1,0 +1,21 @@
+README
+# user_jwt_app
+
+# Estructura
+# lib/
+ # main.dart                 // arranque de la app + “gate” de sesión
+  # services/
+   #  api_service.dart        // llamadas HTTP, token y baseUrl
+  # pages/
+   # login_page.dart         // UI de login
+   #  users_page.dart         // UI de lista + CRUD (diálogos)
+
+# Idea general:
+
+# ApiService es nuestra “capa de datos”.
+
+# LoginPage pide credenciales y guarda el token.
+
+# UsersPage usa ese token para llamar a /api/users.
+
+
