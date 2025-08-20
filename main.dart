@@ -1,60 +1,56 @@
+// main.dart
 import 'package:flutter/material.dart';
-import 'services/api_service.dart';
-import 'pages/login_page.dart';
 import 'pages/users_page.dart';
+import 'pages/login_page.dart';
+import 'services/api_service.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Users JWT',
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
-      home: const _StartGate(),
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
+      // ¡Aquí está el cambio! Ahora se llama ValidandoAutenticacion
+      home: const ValidandoAutenticacion(),
     );
   }
 }
 
-class _StartGate extends StatefulWidget {
-  const _StartGate();
+class ValidandoAutenticacion extends StatefulWidget {
+  const ValidandoAutenticacion({super.key});
+
   @override
-  State<_StartGate> createState() => _StartGateState();
+  State<ValidandoAutenticacion> createState() => _ValidandoAutenticacionState();
 }
 
-class _StartGateState extends State<_StartGate> {
-  final _api = ApiService();
-  late Future<bool> _future;
-
-  @override
-  void initState() {
-    super.initState();
-    _future = _check();
-  }
-
-  Future<bool> _check() async {
-    final token = await _api.getToken();
-    if (token == null) return false;
-    try {
-      await _api.getUsers(); // valida token
-      return true;
-    } catch (_) {
-      await _api.logout();
-      return false;
-    }
-  }
+class _ValidandoAutenticacionState extends State<ValidandoAutenticacion> {
+  final ApiService _apiService = ApiService();
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<bool>(
-      future: _future,
-      builder: (context, snap) {
-        if (!snap.hasData) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      future: _apiService.isTokenValid(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
         }
-        return snap.data! ? const UsersPage() : const LoginPage();
+
+        final bool isLoggedIn = snapshot.data ?? false;
+        return isLoggedIn ? const UsersPage() : const LoginPage();
       },
     );
   }
 }
+
